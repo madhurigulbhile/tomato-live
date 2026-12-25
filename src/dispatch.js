@@ -31,7 +31,8 @@ async function dispatch(orderId, reserved) {
     const r = riders.get(id);
     return r && r.activeOrders + (waiting.get(id) || 0) + (reserved.get(id) || 0) < r.capacity;
   });
-  if (!riderId) return enqueue(orderId, 3000);
+  // orders waiting more than 10 minutes are retried less often
+  if (!riderId) return enqueue(orderId, Date.now() - order.createdAt > 600000 ? 30000 : 3000);
 
   reserved.set(riderId, (reserved.get(riderId) || 0) + 1);
   await Offer.create({ orderId, riderId, expiresAt: new Date(Date.now() + 30000) });
