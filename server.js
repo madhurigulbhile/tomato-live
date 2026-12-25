@@ -6,7 +6,7 @@ const { fail } = require('./src/helpers');
 const app = express();
 // we keep the raw body to check the payment signature later
 app.use(express.json({ verify: (req, res, buf) => { req.rawBody = buf; } }));
-
+app.get('/', (req, res) => res.json({ app: 'Tomato Live', status: 'running', docs: '/docs' }));
 app.get('/health', (req, res) => res.json({ ok: true }));
 const rateLimit = require('express-rate-limit');
 const limit = () => rateLimit({
