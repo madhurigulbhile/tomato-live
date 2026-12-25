@@ -21,5 +21,6 @@ app.use((err, req, res, next) => {
 });
 
 mongoose.connect(process.env.MONGO_URI).then(() => {
+    require('./src/dispatch').worker();
   app.listen(process.env.PORT || 3000, () => console.log('Server running'));
 });

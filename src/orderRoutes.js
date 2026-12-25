@@ -3,6 +3,7 @@ const mongoose = require('mongoose');
 const Order = require('./Order');
 const User = require('./User');
 const { auth, fail } = require('./helpers');
+const { enqueue } = require('./dispatch');
 
 // who can move an order from which status to which
 const RULES = {
@@ -65,6 +66,8 @@ router.post('/:id/status', auth(), async (req, res) => {
     { returnDocument: 'after' }
   );
   if (!updated) return fail(res, 409, 'CONFLICT', 'Order changed, try again');
+    if (next === 'READY') await enqueue(updated.id);
+  if (next === 'DELIVERED') await User.updateOne({ _id: updated.riderId }, { $inc: { activeOrders: -1 } });
   res.json(updated);
 });
 

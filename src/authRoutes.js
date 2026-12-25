@@ -12,7 +12,7 @@ router.post('/register', async (req, res) => {
   if (await User.findOne({ email }))
     return fail(res, 409, 'EMAIL_TAKEN', 'Email already used');
 
-  const user = await User.create({ email, role, password: await bcrypt.hash(password, 10) });
+    const user = await User.create({ email, role, lat: req.body.lat, lng: req.body.lng, password: await bcrypt.hash(password, 10) });
   res.status(201).json({ id: user.id, token: makeToken(user) });
 });
 
