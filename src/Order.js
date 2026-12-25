@@ -8,7 +8,8 @@ const orderSchema = new mongoose.Schema({
   total: Number,
   status: { type: String, default: 'PLACED' },
   paid: { type: Boolean, default: false },
-  idempotencyKey: String
+  idempotencyKey: String,
+    drop: { lat: Number, lng: Number }
 }, { timestamps: true });
 
 // same customer + same key can create only one order
