@@ -13,11 +13,13 @@ function delayReason(o) {
   return 'NONE';
 }
 
-const tools = [{ type: 'function', function: {
-  name: 'get_order_status',
-  description: 'Get the real data of this customer order',
-  parameters: { type: 'object', properties: {} }
-} }];
+const tools = [{
+  type: 'function', function: {
+    name: 'get_order_status',
+    description: 'Get the real data of this customer order',
+    parameters: { type: 'object', properties: {} }
+  }
+}];
 
 async function groq(messages, tool_choice) {
   const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
@@ -39,7 +41,15 @@ router.post('/ask', auth('customer'), async (req, res) => {
 
   const facts = {
     ...await snapshot(order.id),
-    delay_reason: delayReason(order),
+    delay_reason: delayReason(order), meaning: {
+      PAYMENT_PENDING: 'Payment is not done yet',
+      RESTAURANT_NOT_ACCEPTED: 'Restaurant has not accepted the order yet',
+      FOOD_BEING_PREPARED: 'Restaurant is preparing the food',
+      NO_RIDER_YET: 'Food is ready, we are looking for a rider',
+      RIDER_GOING_TO_RESTAURANT: 'Rider is going TO the restaurant and has not picked up the food',
+      ON_THE_WAY: 'Rider picked up the food and is coming to the customer',
+      NONE: 'Order is delivered or cancelled'
+    }[delayReason(order)],
     minutes_since_order: Math.round((Date.now() - order.createdAt) / 60000)
   };
   let answer = `Your order is ${facts.status}. Reason: ${facts.delay_reason}. ETA: ${facts.eta_minutes ?? 'not available'} minutes.`;

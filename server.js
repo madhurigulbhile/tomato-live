@@ -15,6 +15,9 @@ app.use('/api/payments', require('./src/paymentRoutes'));
 app.use('/api/riders', require('./src/riderRoutes'));
 app.use('/api/support', require('./src/supportRoutes'));
 
+const swagger = require('swagger-ui-express');
+app.use('/docs', swagger.serve, swagger.setup(require('./src/docs')));
+
 app.use((req, res) => fail(res, 404, 'NOT_FOUND', 'Route not found'));
 app.use((err, req, res, next) => {
   console.error(err);
