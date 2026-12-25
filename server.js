@@ -14,7 +14,7 @@ const limit = () => rateLimit({
   limit: 10,           // 10 requests per IP
   handler: (req, res) => fail(res, 429, 'TOO_MANY_REQUESTS', 'Try again in a minute')
 });
-app.set('trust proxy', 1); // Render sits in front of our app
+app.set('trust proxy', 3); // Render sits in front of our app
 app.use('/api/auth/login', limit());
 app.use('/api/support/ask', limit());
 app.use('/api/auth', require('./src/authRoutes'));
