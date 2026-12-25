@@ -123,4 +123,5 @@ router.get('/:id/track', auth(), async (req, res) => {
   };
   send();
 });
+router.snapshot = snapshot;
 module.exports = router;

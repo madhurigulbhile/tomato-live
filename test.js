@@ -46,4 +46,6 @@ const post = async (path, body, headers = {}) => {
   const reader = track.body.getReader();
   console.log(new TextDecoder().decode((await reader.read()).value));
   await reader.cancel();
+  console.log(await post('/support/ask', { order_id: saved.id, question: 'Where is my order?' },
+    { Authorization: headers.Authorization }));
 })();
