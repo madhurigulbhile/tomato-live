@@ -27,7 +27,7 @@ flowchart LR
 
 ## Trade-offs
 - The worker runs inside the API server. Simple, but it should be a separate service to scale.
-- The worker handles orders one by one, which limits speed under heavy load.
+- The worker handles 20 orders in parallel. Capacity is reserved in memory, so running many workers would need a shared lock. The final accept is still safe in the database.
 - Tracking checks the database every 2 seconds. Redis Pub/Sub would scale better.
 - ETA uses straight-line distance at 20 km/h, not real roads.
 - Delay reasons come from fixed rules, not AI.

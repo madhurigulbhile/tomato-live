@@ -13,6 +13,10 @@ Node.js, Express, MongoDB, Redis, Server-Sent Events, Groq
 3. `node server.js`
 4. In a second terminal: `node test.js`
 
+## Tests
+- Race test: `node --test race.test.js`
+- Load test: `node simulator.js` (200 orders, 100 riders)
+
 ## Test logins
 Password for all: `Demo@12345`
 - customer@test.com
@@ -33,7 +37,7 @@ Password for all: `Demo@12345`
 | Live tracking with ETA | Done |
 | Signed payment webhook | Done |
 | AI support | Done |
-| Race tests and simulator | Not done yet |
+| Race tests and simulator | Done |
 
 ## AI usage log
 I used Claude to plan the project, write most of the code, help fix errors and draft these documents. I ran and tested each step. The app uses Groq to write support answers from real order data.
