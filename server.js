@@ -12,6 +12,7 @@ app.use('/api/auth', require('./src/authRoutes'));
 app.use('/api/eval', require('./src/evalRoutes'));
 app.use('/api/orders', require('./src/orderRoutes'));
 app.use('/api/payments', require('./src/paymentRoutes'));
+app.use('/api/riders', require('./src/riderRoutes'));
 
 app.use((req, res) => fail(res, 404, 'NOT_FOUND', 'Route not found'));
 app.use((err, req, res, next) => {

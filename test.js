@@ -26,4 +26,7 @@ const post = async (path, body, headers = {}) => {
   console.log(await post('/payments/webhook', event, signed)); // duplicate
   console.log(await post(`/orders/${saved.id}/status`, { status: 'ACCEPTED' },
     { Authorization: `Bearer ${actors.restaurants[0].token}` })); // ACCEPTED
+      const rider = actors.riders[0];
+  console.log(await post(`/riders/${rider.id}/location`, { lat: 19.07, lng: 72.87 },
+    { Authorization: `Bearer ${rider.token}` })); // expect 200, ok: true
 })();
