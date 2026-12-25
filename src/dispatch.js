@@ -20,13 +20,20 @@ async function dispatch(orderId) {
   // do not repeat riders asked in the last 2 minutes
   const asked = await Offer.distinct('riderId', { orderId, createdAt: { $gt: new Date(Date.now() - 120000) } });
 
-  for (const riderId of await nearbyRiders(shop.lat, shop.lng)) {
-    if (asked.includes(riderId)) continue;
-    const rider = await User.findById(riderId);
-    if (!rider) continue;
-    const waiting = await Offer.countDocuments({ riderId, status: 'PENDING', expiresAt: { $gt: new Date() } });
-    if (rider.activeOrders + waiting >= rider.capacity) continue;
+    // get all nearby riders and their open offers in only two database calls
+  const ids = (await nearbyRiders(shop.lat, shop.lng)).filter(id => !asked.includes(id));
+  const riders = new Map((await User.find({ _id: { $in: ids } })).map(r => [r.id, r]));
+  const pending = await Offer.aggregate([
+    { $match: { riderId: { $in: ids }, status: 'PENDING', expiresAt: { $gt: new Date() } } },
+    { $group: { _id: '$riderId', n: { $sum: 1 } } }
+  ]);
+  const waiting = new Map(pending.map(p => [p._id, p.n]));
 
+  const riderId = ids.find(id => {
+    const r = riders.get(id);
+    return r && r.activeOrders + (waiting.get(id) || 0) < r.capacity;
+  });
+  if (riderId) {
     await Offer.create({ orderId, riderId, expiresAt: new Date(Date.now() + 30000) });
     return enqueue(orderId, 30000);
   }
