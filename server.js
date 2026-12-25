@@ -8,6 +8,15 @@ const app = express();
 app.use(express.json({ verify: (req, res, buf) => { req.rawBody = buf; } }));
 
 app.get('/health', (req, res) => res.json({ ok: true }));
+const rateLimit = require('express-rate-limit');
+const limit = () => rateLimit({
+  windowMs: 60 * 1000, // 1 minute
+  limit: 10,           // 10 requests per IP
+  handler: (req, res) => fail(res, 429, 'TOO_MANY_REQUESTS', 'Try again in a minute')
+});
+app.set('trust proxy', 1); // Render sits in front of our app
+app.use('/api/auth/login', limit());
+app.use('/api/support/ask', limit());
 app.use('/api/auth', require('./src/authRoutes'));
 app.use('/api/eval', require('./src/evalRoutes'));
 app.use('/api/orders', require('./src/orderRoutes'));

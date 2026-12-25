@@ -38,6 +38,7 @@ Password for all: `Demo@12345`
 | Signed payment webhook | Done |
 | AI support | Done |
 | Race tests and simulator | Done |
+| Rate limiting (login and AI support) | Done |
 
 ## AI usage log
 I used Claude to plan the project, write most of the code, help fix errors and draft these documents. I ran and tested each step. The app uses Groq to write support answers from real order data.
